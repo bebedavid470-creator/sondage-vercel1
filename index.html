@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sondage Projets - GI</title>
+    <style>
+        /* --- DESIGN SYSTEM TELEGRAM DARK --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #090d16 0%, #111129 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .card {
+            background: rgba(22, 28, 45, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* --- ÉCRAN DE CONNEXION NOM --- */
+        #loginScreen {
+            text-align: center;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: #f1f5f9;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: rgba(10, 15, 30, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* --- ÉCRAN PRINCIPAL DU SONDAGE --- */
+        #appScreen {
+            display: none;
+        }
+
+        .user-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 15, 30, 0.5);
+            padding: 10px 15px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 6px;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .project-form {
+            background: rgba(10, 15, 30, 0.3);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-row input {
+            flex-grow: 1;
+            padding: 11px;
+            font-size: 0.9rem;
+        }
+
+        .btn-add {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Container du sondage style Telegram */
+        .poll-container {
+            background: rgba(10, 15, 30, 0.4);
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .poll-question {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #f1f5f9;
+        }
+
+        .poll-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .poll-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .poll-item {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .poll-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .poll-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .poll-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .poll-item.voted .poll-radio {
+            border-color: #38bdf8;
+            background: #38bdf8;
+        }
+
+        .poll-item.voted .poll-radio::after {
+            content: "✓";
+            color: #090d16;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .poll-project-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        .poll-item.voted .poll-project-title {
+            color: #38bdf8;
+        }
+
+        .poll-author {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .poll-votes-count {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .poll-item.voted .progress-bar-fill {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+        }
+
+        .voters-list {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 5px;
+            padding-left: 34px;
+            display: block;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="loginScreen">
+            <span class="logo-icon">🔥</span>
+            <h2>Sondage GI Live (Vercel)</h2>
+            <p class="subtitle">Indique ton nom pour te connecter au sondage du groupe.</p>
+            <div class="input-group">
+                <label>Ton nom / pseudo</label>
+                <input type="text" id="usernameInput" placeholder="Ex: Gaby, Champion, Roger, Pierre..." autocomplete="off">
+            </div>
+            <button class="btn" id="loginBtn">Se connecter au sondage</button>
+        </div>
+
+        <div id="appScreen">
+            <div class="user-bar">
+                <div class="user-info">
+                    <div class="user-avatar" id="avatarLetter">?</div>
+                    <div>
+                        <p style="font-size: 0.7rem; color: #64748b;">Hébergé sur Vercel <span class="status-dot"></span></p>
+                        <p class="user-name" id="currentUserName">Utilisateur</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-form">
+                <label>Proposer un sujet au vote</label>
+                <div class="form-row">
+                    <input type="text" id="projectTitleInput" placeholder="Sujet du projet..." autocomplete="off">
+                    <button class="btn-add" id="addProjectBtn">Proposer</button>
+                </div>
+            </div>
+
+            <div class="poll-container">
+                <h3 class="poll-question">On prend le projet de qui ?</h3>
+                <div class="poll-sub"><span id="totalVotersText">0 vote au total</span></div>
+                <ul class="poll-list" id="pollList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = "";
+        
+        // Données d'initialisation basées sur vos propositions réelles du groupe
+        let defaultProjects = [
+            { id: "1", title: "Assistant Medical IA", author: "Roger", voters: ["Roger"] },
+            { id: "2", title: "AdminFacile-GA : Guide IA des démarches", author: "Gaby", voters: ["Gaby", "Pierre"] },
+            { id: "3", title: "Centralisation des opportunités entreprises & stages", author: "Champion", voters: [] },
+            { id: "4", title: "Gestion Stages", author: "Frédéric", voters: ["Frédéric", "Hans", "David"] }
+        ];
+
+        // Récupération des données partagées sur le stockage local (ou initialisation)
+        function getProjects() {
+            const data = localStorage.getItem('gi_poll_projects');
+            return data ? JSON.parse(data) : defaultProjects;
+        }
+
+        function saveProjects(projects) {
+            localStorage.setItem('gi_poll_projects', JSON.stringify(projects));
+            renderPoll();
+        }
+
+        function login() {
+            const name = document.getElementById('usernameInput').value.trim();
+            if(!name) return alert("S'il te plaît, entre ton nom !");
+            
+            currentUser = name;
+            document.getElementById('avatarLetter').textContent = currentUser.charAt(0).toUpperCase();
+            document.getElementById('currentUserName').textContent = currentUser;
+
+            document.getElementById('loginScreen').style.display = "none";
+            document.getElementById('appScreen').style.display = "block";
+
+            renderPoll();
+            
+            // Simulation temps réel local : vérifie s'il y a des changements toutes les 2 secondes
+            setInterval(renderPoll, 2000);
+        }
+
+        function toggleVote(projectId) {
+            let projects = getProjects();
+            const project = projects.find(p => p.id === projectId);
+            if (project) {
+                const idx = project.voters.indexOf(currentUser);
+                if (idx === -1) {
+                    project.voters.push(currentUser);
+                } else {
+                    project.voters.splice(idx, 1);
+                }
+                saveProjects(projects);
+            }
+        }
+
+        function addProject() {
+            const input = document.getElementById('projectTitleInput');
+            const title = input.value.trim();
+            if(!title) return;
+
+            let projects = getProjects();
+            projects.push({
+                id: String(Date.now()),
+                title: title,
+                author: currentUser,
+                voters: []
+            });
+
+            saveProjects(projects);
+            input.value = "";
+        }
+
+        function renderPoll() {
+            const projects = getProjects();
+            const pollList = document.getElementById('pollList');
+            pollList.innerHTML = "";
+
+            const allUniqueVoters = new Set();
+            let maxVotes = 0;
+
+            projects.forEach(p => {
+                p.voters.forEach(v => allUniqueVoters.add(v));
+                if (p.voters.length > maxVotes) maxVotes = p.voters.length;
+            });
+
+            document.getElementById('totalVotersText').textContent = `${allUniqueVoters.size} personne(s) ont voté`;
+
+            projects.forEach(project => {
+                const hasVoted = project.voters.includes(currentUser);
+                const voteCount = project.voters.length;
+                const percent = maxVotes > 0 ? (voteCount / maxVotes) * 100 : 0;
+
+                const li = document.createElement('li');
+                li.className = `poll-item ${hasVoted ? 'voted' : ''}`;
+                li.onclick = () => toggleVote(project.id);
+
+                li.innerHTML = `
+                    <div class="poll-item-header">
+                        <div class="poll-item-left">
+                            <div class="poll-radio"></div>
+                            <div>
+                                <span class="poll-project-title">${project.title}</span>
+                                <span class="poll-author">(par ${project.author})</span>
+                            </div>
+                        </div>
+                        <span class="poll-votes-count">${voteCount}</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: ${percent}%"></div>
+                    </div>
+                    ${voteCount > 0 ? `<span class="voters-list">Voté par : ${project.voters.join(', ')}</span>` : ''}
+                `;
+                pollList.appendChild(li);
+            });
+        }
+
+        document.getElementById('loginBtn').addEventListener('click', login);
+        document.getElementById('usernameInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') login(); });
+        document.getElementById('addProjectBtn').addEventListener('click', addProject);
+        document.getElementById('projectTitleInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') addProject(); });
+    </script>
+</body>
+</html>
+
+
+```
